@@ -1,0 +1,22 @@
+services:
+
+  quiz-back:
+    build: ./quizB
+    container_name: quiz-back
+    ports:
+      - "8086:8086"
+    volumes:
+      - quiz-h2-data:/data
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+
+  quiz-front:
+    build: ./quiz-front
+    container_name: quiz-front
+    ports:
+      - "5173:80"
+    depends_on:
+      - quiz-back
+
+volumes:
+  quiz-h2-data:

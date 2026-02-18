@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Quiz QCM",
+    "_postman_id": "quiz-qcm-001",
+    "description": "Complete flow to test the quiz in Postman with session Id and partial score",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 - Start Quiz",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8086/api/quizzes/3/start",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api","quizzes","3","start"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2 - Get Questions (Session)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8086/api/quizzes/sessions/1/questions",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api","quizzes","sessions","1","questions"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3 - Submit Quiz",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {\n    \"1\": [1],\n    \"2\": [4],\n    \"3\": [5, 7]\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8086/api/quizzes/3/submit?sessionId=1&userId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api","quizzes","3","submit"],
+          "query": [
+            {"key":"sessionId","value":"1"},
+            {"key":"userId","value":"1"}
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4 - Quiz Results",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8086/api/quizzes/3/results?userId=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8086",
+          "path": ["api","quizzes","3","results"],
+          "query": [
+            {"key":"userId","value":"1"}
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
